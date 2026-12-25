@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import { test, expect } from '@playwright/test';
 import { installApp, USER_ID } from './support/app';
 
@@ -22,7 +23,7 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       if (label === 'mobile') await expect(page.getByRole('dialog')).toHaveCount(0);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(0);
-      await page.screenshot({ path: `/tmp/shots/learn-${label}.png` });
+      await page.screenshot({ path: shotPath(`learn-${label}.png`) });
     });
   });
 }

@@ -20,11 +20,18 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       await expect(page.getByText('Coursera')).toHaveCount(0);
       await page.getByPlaceholder('Search sources...').fill('');
 
+<<<<<<< HEAD
       const activeSwitch=page.getByRole('row').filter({ hasText: 'Udemy' }).getByRole('switch');
       await activeSwitch.focus();
       await page.waitForTimeout(350);
       await expect(activeSwitch).toBeFocused();
       await activeSwitch.press('Space');
+=======
+      const udemyToggle = page.getByRole('row').filter({ hasText: 'Udemy' }).getByRole('switch');
+      await expect(udemyToggle).toBeEnabled();
+      await udemyToggle.focus();
+      await udemyToggle.press('Space');
+>>>>>>> 748bfed (fix(ui): restore native label semantics and portable browser tests)
       await expect.poll(() => app.db.learning_sources.find((s) => s.id === 's2')?.is_active).toBe(true);
 
       await page.getByRole('button', { name: /Add Source|Add/ }).first().click();

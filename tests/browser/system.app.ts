@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import { test, expect } from '@playwright/test';
 import { installApp, USER_ID } from './support/app';
 
@@ -91,7 +92,7 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       await expect(dialog.getByRole('alert')).toContainText('already exists');
       await expect(dialog.getByRole('button', { name: 'Add label' })).toBeDisabled();
       await dialog.getByLabel('Label ID').fill('vip');
-      await page.screenshot({ path: `/tmp/shots/system-add-label-${label}.png` });
+      await page.screenshot({ path: shotPath(`system-add-label-${label}.png`) });
       await dialog.getByRole('button', { name: 'Add label' }).click();
       await expect.poll(() => app.db.label_configs.some((l) => l.id === 'vip')).toBe(true);
       expect(app.db.label_configs.find((l) => l.id === 'vip')).toMatchObject({ multiplier: 1, is_active: true });
@@ -121,7 +122,7 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       await reset.scrollIntoViewIfNeeded();
       await expect(reset).toBeDisabled();
       await expect(page.getByText('Not available yet.')).toBeVisible();
-      await page.screenshot({ path: `/tmp/shots/system-danger-${label}.png` });
+      await page.screenshot({ path: shotPath(`system-danger-${label}.png`) });
       expect(app.writes).toHaveLength(0);
     });
 
@@ -139,7 +140,7 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(0);
-      await page.screenshot({ path: `/tmp/shots/system-labels-${label}.png` });
+      await page.screenshot({ path: shotPath(`system-labels-${label}.png`) });
 
       const desc = page.getByLabel('Description for beta-tester');
       await desc.fill('Closed beta');

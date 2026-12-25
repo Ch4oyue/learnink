@@ -1,3 +1,4 @@
+import { shotDir } from "./support/screenshots";
 import { test, expect } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { installApp, USER_ID } from "./support/app";
@@ -86,7 +87,11 @@ for (const [size, viewport] of [
       test.use({ viewport });
       for (const [path, role] of routes) {
         test(`route ${path}`, async ({ page }) => {
+<<<<<<< HEAD
           const dir = `/downloads/route-qa-${process.env.CAPTURE_SHA ?? "current"}/${size}-${theme}`;
+=======
+          const dir = shotDir(`route-qa/${size}-${theme}`);
+>>>>>>> 748bfed (fix(ui): restore native label semantics and portable browser tests)
           mkdirSync(dir, { recursive: true });
           const errors: string[] = [];
           page.on("pageerror", (e) => errors.push(e.message));

@@ -1,17 +1,19 @@
 import * as React from "react";
-import { Label as HeroLabel } from "@heroui/react";
 import { cn } from "@/lib/utils";
+
+// Native <label>: HeroUI's Label renders React Aria's <span>, which silently
+// drops htmlFor, so clicking a field label never reached its control.
 const Label = React.forwardRef<
   HTMLLabelElement,
-  React.ComponentPropsWithoutRef<typeof HeroLabel>
+  React.ComponentPropsWithoutRef<"label">
 >(({ className, ...props }, ref) => (
-  <HeroLabel
-    {...props}
+  <label
     ref={ref}
     className={cn(
-      "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+      "label text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
       className,
     )}
+    {...props}
   />
 ));
 Label.displayName = "Label";

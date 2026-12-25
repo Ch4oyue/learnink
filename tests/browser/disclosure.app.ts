@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import { test, expect } from "@playwright/test";
 for (const theme of ["light", "dark"])
   test.describe(theme, () => {
@@ -21,7 +22,7 @@ for (const theme of ["light", "dark"])
       await trigger.press("Space");
       await expect(trigger).toHaveAttribute("aria-expanded", wasExpanded!);
       await page.screenshot({
-        path: `/downloads/disclosure-${theme}.png`,
+        path: shotPath(`disclosure-${theme}.png`),
         fullPage: true,
       });
     });

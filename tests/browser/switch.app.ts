@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import { test, expect } from '@playwright/test';
 import { installApp } from './support/app';
 for (const [label, viewport] of [['desktop', {width:1440,height:900}], ['mobile',{width:390,height:844}]] as const) {
@@ -19,7 +20,7 @@ for (const [label, viewport] of [['desktop', {width:1440,height:900}], ['mobile'
       await input.press('Space');
       await expect(input).not.toBeChecked();
       await expect(control).toHaveAttribute('data-focus-visible','true');
-      await page.screenshot({path:`/downloads/switch-${label}.png`,fullPage:true});
+      await page.screenshot({path: shotPath(`switch-${label}.png`),fullPage:true});
     });
   });
 }

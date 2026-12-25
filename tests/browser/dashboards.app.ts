@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import { test, expect } from '@playwright/test';
 import { installApp, USER_ID } from './support/app';
 
@@ -31,10 +32,10 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow).toBeLessThanOrEqual(0);
         expect(errors).toEqual([]);
-        await page.screenshot({ path: `/tmp/shots/dash-${role}-${label}.png` });
+        await page.screenshot({ path: shotPath(`dash-${role}-${label}.png`) });
         await page.evaluate(() => { document.querySelectorAll('*').forEach((el) => { if (el.scrollHeight > el.clientHeight + 50 && getComputedStyle(el).overflowY !== 'visible') el.scrollTop = el.scrollHeight; }); window.scrollTo(0, document.body.scrollHeight); });
         await page.waitForTimeout(400);
-        await page.screenshot({ path: `/tmp/shots/dash-${role}-${label}-bottom.png` });
+        await page.screenshot({ path: shotPath(`dash-${role}-${label}-bottom.png`) });
       });
     }
   });

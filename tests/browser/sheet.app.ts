@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import { test, expect } from "@playwright/test";
 import { installApp } from "./support/app";
 for (const theme of ["light", "dark"])
@@ -23,7 +24,7 @@ for (const theme of ["light", "dark"])
           box.y >= 0 &&
           box.y + box.height <= 844,
       ).toBe(true);
-      await page.screenshot({ path: `/downloads/sheet-mobile-${theme}.png` });
+      await page.screenshot({ path: shotPath(`sheet-mobile-${theme}.png`) });
       await page.keyboard.press("Escape");
       await expect(dialog).toHaveCount(0);
       await expect(trigger).toBeFocused();
@@ -74,7 +75,7 @@ for (const theme of ["light", "dark"])
         const box = await dialog.boundingBox();
         expect(box && box.x >= 0 && box.x + box.width <= 390).toBe(true);
         await page.screenshot({
-          path: `/downloads/sheet-${triggerName.replaceAll(" ", "-")}-${theme}.png`,
+          path: shotPath(`sheet-${triggerName.replaceAll(" ", "-")}-${theme}.png`),
         });
         await dialog
           .getByRole("button", { name: "Close", exact: true })
@@ -100,7 +101,7 @@ test.describe("PWA drawer", () => {
     await expect(
       drawer.getByText("Add to Home Screen", { exact: true }),
     ).toBeVisible();
-    await page.screenshot({ path: "/downloads/drawer-pwa-ios.png" });
+    await page.screenshot({ path: shotPath("drawer-pwa-ios.png") });
     await drawer.getByRole("button", { name: "Later" }).click();
     await expect(drawer).toHaveCount(0);
     expect(

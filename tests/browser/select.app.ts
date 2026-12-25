@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import { test, expect } from '@playwright/test';
 import { installApp } from './support/app';
 for (const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]] as const) {
@@ -10,7 +11,7 @@ for (const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{wi
       await expect(trigger).toBeVisible();
       await trigger.click();
       await expect(page.getByRole('listbox')).toBeVisible();
-      await page.screenshot({path:`/downloads/select-${name}.png`,fullPage:true,animations:"disabled"});
+      await page.screenshot({path: shotPath(`select-${name}.png`),fullPage:true,animations:"disabled"});
       await page.getByRole('option',{name:'Completed',exact:true}).click();
       await expect(trigger).toContainText('Completed');
       await expect(page.getByRole('listbox')).toHaveCount(0);
@@ -29,7 +30,7 @@ for (const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{wi
       await page.evaluate(()=>localStorage.setItem('theme','dark'));
       await page.reload();
       await trigger.click();
-      await page.screenshot({path:`/downloads/select-dark-${name}.png`,fullPage:true,animations:"disabled"});
+      await page.screenshot({path: shotPath(`select-dark-${name}.png`),fullPage:true,animations:"disabled"});
     });
   });
 }

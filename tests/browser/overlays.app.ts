@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import {test,expect} from '@playwright/test';
 import {installApp,USER_ID} from './support/app';
 for(const [size,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]] as const){
@@ -13,7 +14,7 @@ for(const [size,viewport] of [['desktop',{width:1440,height:900}],['mobile',{wid
     await expect(dialog).toBeVisible();
     const box=await dialog.boundingBox();expect(box&&box.x>=0&&box.x+box.width<=viewport.width).toBe(true);
     await page.waitForTimeout(350);
-    await page.screenshot({path:`/downloads/overlay-popover-${size}-${theme}.png`});
+    await page.screenshot({path: shotPath(`overlay-popover-${size}-${theme}.png`)});
     await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();await page.waitForTimeout(350);await expect(trigger).toBeFocused();
     await trigger.click();await dialog.getByRole('button',{name:/Request approved/}).click();
     await expect.poll(()=>app.db.notifications[0].is_read).toBe(true);
@@ -24,7 +25,7 @@ for(const [size,viewport] of [['desktop',{width:1440,height:900}],['mobile',{wid
     await page.goto('/dashboard/modules');const trigger=page.getByRole('button',{name:'Module Options'});
     await trigger.focus();await trigger.press('ArrowDown');const menu=page.getByRole('menu');await expect(menu).toBeVisible();
     await expect(page.getByRole('menuitem',{name:'View'})).toBeFocused();
-    await page.screenshot({path:`/downloads/overlay-menu-${size}-${theme}.png`,animations:'disabled'});
+    await page.screenshot({path: shotPath(`overlay-menu-${size}-${theme}.png`),animations:'disabled'});
     await page.keyboard.press('Escape');await expect(menu).toHaveCount(0);await expect(trigger).toBeFocused();await page.waitForTimeout(350);await expect(trigger).toBeFocused();
     await trigger.click();await page.getByRole('menuitem',{name:'Edit'}).click();await expect(page).toHaveURL(/\/dashboard\/modules\/edit\/m1$/);
    });

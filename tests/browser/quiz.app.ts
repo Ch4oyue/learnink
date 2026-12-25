@@ -1,3 +1,4 @@
+import { shotPath } from "./support/screenshots";
 import { test, expect } from '@playwright/test';
 import { installApp, USER_ID } from './support/app';
 
@@ -50,7 +51,7 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       await answer.focus();
       await answer.press('Space');
       await expect(answer).toBeChecked();
-      await page.screenshot({ path: `/downloads/radio-${label}.png`, animations: 'disabled' });
+      await page.screenshot({ path: shotPath(`radio-${label}.png`), animations: 'disabled' });
       await dialog.getByRole('button', { name: 'Next' }).click();
       await dialog.getByText('True', { exact: true }).click();
       await dialog.getByRole('button', { name: 'Finish' }).click();
@@ -58,7 +59,7 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       expect(submitted[0]).toMatchObject({ quiz_id: 'q1', answers: { qq1: 'flex-direction' } });
       await expect(dialog.getByText('Your answer: True')).toBeVisible();
       expect(submitted[0]).toMatchObject({ answers: { qq2: 'benar' } });
-      await page.screenshot({ path: `/tmp/shots/quiz-result-${label}.png` });
+      await page.screenshot({ path: shotPath(`quiz-result-${label}.png`) });
       await dialog.getByRole('button', { name: 'Back to Modules' }).click();
       await expect(dialog.getByText('Flexbox check')).toBeVisible();
       await expect(dialog.getByText('2 attempts')).toBeVisible();
